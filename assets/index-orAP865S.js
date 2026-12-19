@@ -54,15 +54,17 @@
         <img class="owl-hero bob" src="${B(`linh-vat`)}" alt="Linh vật cú thông thái">
         ${rr(`xl`)}
         ${si(`intro-card`)}
-        <div class="intro-btns">
-          <button class="btn primary xl pulse" data-act="start">${U(`play`)} Bắt đầu</button>
-          <button class="btn ghost-d" data-act="guide">${U(`info`)} Cách chơi</button>
+        <div class="intro-actions">
+          <img class="intro-kid left" src="${B(`hs-nam`)}" alt="">
+          <div class="intro-btns">
+            <button class="btn primary xl pulse" data-act="start">${U(`play`)} Bắt đầu</button>
+            <button class="btn ghost-d" data-act="guide">${U(`info`)} Cách chơi</button>
+          </div>
+          <img class="intro-kid right" src="${B(`hs-nu`)}" alt="">
         </div>
         ${sn()?``:ci()}
         ${!i&&ur()?ui():``}
       </div>
-      <img class="intro-kid left" src="${B(`hs-nam`)}" alt="">
-      <img class="intro-kid right" src="${B(`hs-nu`)}" alt="">
     </section>`),t=ri(e);e.querySelector(`[data-slot="song"]`).innerHTML=t.html;let n=null;return J(e,{songToggle:()=>t.toggle(),guide(){k(),M(`guide`,{from:`intro`})},start(){k(),j(`go`),x()?M(`welcome`):p().students.length?M(`players`):M(`onboard`,{first:!0})}}),{el:e,music:ni(),musicOpts:ti(),mounted(){n=t.mount()},destroy(){n?.()}}},welcome:function({picked:e=!1}={}){let t=x();if(!t)return setTimeout(()=>M(`players`)),{el:V(`<section></section>`)};let n=co(t.id),r=ao(t.id),i=io(t.id),a=no(t.id),o=ai(t),s;s=e?`Đúng là em phải không? Kiểm tra lại tên nhé!`:n.plays?i?`Hôm nay em đã luyện <b>${i} lượt</b>. Thêm lượt nữa nào!`:r?`Em đang có chuỗi <b>${r} ngày</b> liên tiếp – luyện hôm nay để giữ chuỗi nhé!`:`Lần trước em luyện <b>${tr(n.last)}</b>. Mình cùng ôn lại nhé!`:`Hôm nay mình bắt đầu hành trình siêu sao nhé!`;let c=V(`
     <section class="s-welcome">
       ${K(`nen-trang-chu`)}
@@ -109,7 +111,7 @@
     <section class="s-players">
       ${K(`nen-trang-chu`,`dim`)}
       <header class="topbar">
-        <span class="icon-sp"></span>
+        <button class="icon-btn" data-act="back" aria-label="Về màn hình bắt đầu" title="Về màn hình bắt đầu">${U(`back`)}</button>
         <div class="tb-title"></div>
         <div class="tb-right">${dr()}</div>
       </header>
@@ -130,7 +132,7 @@
         </div>
         <button class="btn ghost sm teacher-link" data-act="teacher">${U(`lock`)} Khu vực ${i?`giáo viên`:`giáo viên / phụ huynh`}</button>
       </div>
-    </section>`),r=L(`input`,n);return r?.addEventListener(`input`,()=>{let e=us(r.value.trim());R(`.pcard[data-q]`,n).forEach(t=>t.hidden=e&&!t.dataset.q.includes(e))}),J(n,{pick(e){ie(e.dataset.id),M(`welcome`,{picked:!0})},add:()=>M(`onboard`,{first:!1}),teacher:()=>is()}),{el:n,music:`menu`,layout:`fill`}},onboard:function({first:e=!1}={}){let t=`nam`,n=V(`
+    </section>`),r=L(`input`,n);return r?.addEventListener(`input`,()=>{let e=us(r.value.trim());R(`.pcard[data-q]`,n).forEach(t=>t.hidden=e&&!t.dataset.q.includes(e))}),J(n,{pick(e){ie(e.dataset.id),M(`welcome`,{picked:!0})},add:()=>M(`onboard`,{first:!1}),teacher:()=>is(),onBack:()=>M(`intro`)}),{el:n,music:`menu`,layout:`fill`,onBack:()=>M(`intro`)}},onboard:function({first:e=!1}={}){let t=`nam`,n=V(`
     <section class="s-onboard">
       ${K(`nen-choi`)}
       ${e?``:`<header class="topbar"><button class="icon-btn" data-act="back" aria-label="Quay lại">${U(`back`)}</button><div class="tb-title"></div><span class="icon-sp"></span></header>`}
@@ -373,6 +375,7 @@
           ${document.fullscreenEnabled?`<button class="lrow2" data-act="full">${U(`expand`)}<span>Toàn màn hình <small>(hoặc phím F11)</small></span>${U(`next`)}</button>`:``}
         </div>
         <div class="panel light list">
+          <button class="lrow2" data-act="toStart">${U(`home`)}<span>Về màn hình bắt đầu <small>(màn có nút “Bắt đầu”)</small></span>${U(`next`)}</button>
           <button class="lrow2" data-act="players">${U(`users`)}<span>${i?`Đổi bạn chơi`:`Đổi / thêm người chơi`}</span>${U(`next`)}</button>
           ${i?``:`
           <button class="lrow2" data-act="backup">${U(`download`)}<span>Sao lưu tiến trình <small>(lưu file về máy)</small></span>${U(`next`)}</button>
@@ -381,7 +384,7 @@
         </div>
         <p class="about">Siêu Sao Cửu Chương • phiên bản 1.0.0<br>Ứng dụng do <b>Cô Nguyễn Thị Anh Thi</b> thực hiện<br>Trường Tiểu học An Bình Tây</p>
       </div>
-    </section>`);return L(`[data-restore]`,t)?.addEventListener(`change`,async e=>{let t=e.target.files[0];if(t){try{let e=JSON.parse(await t.text());if(!Array.isArray(e.students))throw Error(`bad`);await G(`Khôi phục tiến trình?`,`Dữ liệu hiện tại trên máy này sẽ được thay bằng dữ liệu trong file.`,`Khôi phục`)&&(ee(e),W(`Đã khôi phục!`,`good`),M(x()?`home`:`players`))}catch{W(`File không hợp lệ`,`bad`)}e.target.value=``}}),J(t,{music(t){it(!e.music),t.querySelector(`.switch`).classList.toggle(`on`,e.music)},sfx(t){(function(e){oe().sfx=e,h(),ot()})(!e.sfx),t.querySelector(`.switch`).classList.toggle(`on`,e.sfx)},song:()=>M(`song`),full:()=>(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{}),players:()=>M(i||p().students.length>1?`players`:`onboard`,{first:!1}),backup(){let e=new Date;sr(new Blob([re()],{type:`application/json`}),`sieu-sao-sao-luu-${e.getFullYear()}-${e.getMonth()+1}-${e.getDate()}.json`)},admin:()=>is()}),{el:t,music:`menu`,onBack:()=>M(`home`)}},song:function(){let e=V(`
+    </section>`);return L(`[data-restore]`,t)?.addEventListener(`change`,async e=>{let t=e.target.files[0];if(t){try{let e=JSON.parse(await t.text());if(!Array.isArray(e.students))throw Error(`bad`);await G(`Khôi phục tiến trình?`,`Dữ liệu hiện tại trên máy này sẽ được thay bằng dữ liệu trong file.`,`Khôi phục`)&&(ee(e),W(`Đã khôi phục!`,`good`),M(x()?`home`:`players`))}catch{W(`File không hợp lệ`,`bad`)}e.target.value=``}}),J(t,{music(t){it(!e.music),t.querySelector(`.switch`).classList.toggle(`on`,e.music)},sfx(t){(function(e){oe().sfx=e,h(),ot()})(!e.sfx),t.querySelector(`.switch`).classList.toggle(`on`,e.sfx)},song:()=>M(`song`),toStart:()=>M(`intro`),full:()=>(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>{}),players:()=>M(i||p().students.length>1?`players`:`onboard`,{first:!1}),backup(){let e=new Date;sr(new Blob([re()],{type:`application/json`}),`sieu-sao-sao-luu-${e.getFullYear()}-${e.getMonth()+1}-${e.getDate()}.json`)},admin:()=>is()}),{el:t,music:`menu`,onBack:()=>M(`home`)}},song:function(){let e=V(`
     <section class="s-song">
       ${K(`nen-trang-chu`)}
       ${q({title:`Bài hát của lớp`})}

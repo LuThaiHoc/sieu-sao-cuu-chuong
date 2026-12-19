@@ -5,4 +5,4 @@ Trò chơi luyện bảng nhân, bảng chia lớp 3 – Lớp 3/3, Trường Ti
 
 Chơi ngay: https://luthaihoc.github.io/sieu-sao-cuu-chuong/
 
-Thư mục này chỉ chứa bản web đã đóng gói (không có dữ liệu học sinh).
+Thư mục này chỉ chứa bản web đã đóng gói. Danh sách lớp chỉ gồm họ tên và giới tính học sinh.
